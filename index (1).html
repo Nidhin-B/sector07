@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="SECTOR 07 Survival SMP — A shared survival world, built by the people in it.">
+  <title>SECTOR 07 Survival SMP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --panel: #26241f;
+      --line: #3a3730;
+      --green: #6b8f3a;
+      --brown: #7a5230;
+      --button: #e0852b;
+      --text: #ece6d6;
+      --muted: #a39d8c;
+      --pixel: "Silkscreen", monospace;
+      --sans: "IBM Plex Sans", Arial, sans-serif;
+      --mono: "IBM Plex Mono", monospace;
+      --width: 960px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); }
+    a { color: inherit; text-underline-offset: 4px; }
+    button { color: inherit; font: inherit; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    ::selection { background: var(--green); color: var(--text); }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .pixel { font-family: var(--pixel); }
+
+    .site-header { padding-top: 21px; border-bottom: 1px solid var(--line); }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { color: var(--text); font: 700 23px/1.35 var(--pixel); letter-spacing: .01em; text-decoration: none; text-shadow: 2px 2px 0 var(--brown); }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0; padding: 14px 0 15px; margin-top: 17px; border-top: 1px solid var(--line); }
+    .site-nav a, .footer-nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+    .site-nav a:hover, .footer-nav a:hover { color: var(--text); }
+    .site-nav a + a::before { display: inline-block; width: 5px; height: 5px; margin: 0 13px 2px; background: var(--brown); content: ""; }
+    .copy-button { min-height: 39px; padding: 7px 12px; border: 1px solid var(--button); border-radius: 999px; background: var(--button); color: #241c14; font: 600 13px var(--sans); cursor: pointer; transition: transform .12s ease; }
+    .copy-button:hover { transform: translateY(-1px); }
+
+    .hero { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+    .hero h1 { max-width: 750px; margin: 0; color: var(--text); font: 500 clamp(27px, 4vw, 37px)/1.3 var(--sans); letter-spacing: -.02em; }
+    .host-row { display: flex; max-width: 690px; margin-top: 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .host-row code { min-width: 0; flex: 1; align-self: center; padding: 11px 14px; overflow-wrap: anywhere; font: 15px/1.5 var(--mono); }
+    .host-row .copy-button { align-self: stretch; border-width: 0 0 0 1px; border-radius: 0 13px 13px 0; }
+    .facts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 22px 0 0; }
+    .fact { min-width: 154px; padding: 9px 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .fact:nth-child(2) { min-width: 192px; margin-top: 9px; }
+    .fact dt { color: var(--muted); font: 11px var(--mono); text-transform: uppercase; }
+    .fact dd { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
+
+    .server-status { max-width: 690px; margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .status-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .status-live { display: inline-flex; align-items: center; gap: 9px; min-height: 30px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 11px/1.3 var(--mono); letter-spacing: .04em; }
+    .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--muted); }
+    .status-live.is-online { color: var(--text); }
+    .status-live.is-online .status-dot { background: var(--green); box-shadow: 0 0 0 3px rgb(107 143 58 / 18%); }
+    .status-live.is-offline .status-dot { background: var(--brown); }
+    .status-live.is-loading .status-dot { background: var(--green); animation: status-pulse 1s ease-in-out infinite alternate; }
+    @keyframes status-pulse { to { opacity: .35; } }
+    .status-refresh { min-height: 31px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: 12px var(--sans); cursor: pointer; }
+    .status-refresh:hover:not(:disabled) { border-color: var(--green); }
+    .status-refresh:disabled { cursor: wait; opacity: .65; }
+    .status-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+    .status-metric { min-width: 0; margin: 0; }
+    .status-metric + .status-metric { padding-left: 16px; border-left: 1px solid var(--line); }
+    .status-metric dt { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .status-metric dd { margin: 3px 0 0; color: var(--text); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+
+    section { padding: 33px 0; border-bottom: 1px solid var(--line); }
+    section h2 { margin: 0; font: 400 18px/1.55 var(--pixel); }
+    .news { padding-block: 30px; }
+    .news p { margin: 10px 0 0; color: var(--muted); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    .join .section-head { text-align: right; }
+    .recipe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .recipe { display: grid; min-height: 155px; grid-template-columns: 42px minmax(0, 1fr); gap: 13px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .recipe:nth-child(2) { margin-top: 17px; }
+    .number { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--brown); border-radius: 50%; color: var(--green); font: 14px var(--mono); }
+    .recipe h3 { margin: 1px 0 6px; font-size: 16px; font-weight: 600; }
+    .recipe p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .recipe code { color: var(--text); font: 11px var(--mono); overflow-wrap: anywhere; }
+    .gallery { padding-bottom: 48px; }
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; }
+    .gallery-item { margin: 0; padding: 7px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .gallery-item:nth-child(2) { margin-top: 18px; transform: rotate(1deg); }
+    .gallery-item img { display: block; width: 100%; height: auto; border-radius: 7px; }
+    .gallery-item figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 9px 3px 2px; color: var(--text); font-size: 13px; }
+    .gallery-item figcaption code { color: var(--muted); font: 11px var(--mono); }
+
+    .site-footer { padding: 16px 0 20px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .footer-host { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .footer-host code { color: var(--muted); font: 12px var(--mono); overflow-wrap: anywhere; }
+    .footer-copy { min-height: 33px; padding: 5px 9px; font-size: 12px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-nav a { font-size: 12px; }
+
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 34px); }
+      body { font-size: 16px; }
+      .site-header { padding-top: 16px; }
+      .brand { max-width: 220px; font-size: 19px; }
+      .head-row { align-items: flex-start; }
+      .head-row > .copy-button { min-height: 35px; padding: 6px 8px; font-size: 12px; }
+      .site-nav { margin-top: 13px; padding: 10px 0 12px; }
+      .site-nav a { font-size: 12px; }
+      .site-nav a + a::before { width: 4px; height: 4px; margin-inline: 8px; }
+      .hero { padding: 34px 0 29px; }
+      .hero h1 { font-size: clamp(24px, 6vw, 30px); }
+      .host-row { margin-top: 18px; }
+      .server-status { padding: 12px; }
+      .host-row code { padding: 10px 9px; font-size: 12px; }
+      .host-row .copy-button { padding-inline: 9px; font-size: 12px; }
+      .facts { gap: 8px; margin-top: 17px; }
+      .fact { min-width: 132px; padding: 8px 9px; }
+      .fact:nth-child(2) { min-width: 166px; margin-top: 5px; }
+      section { padding-block: 27px; }
+      section h2 { font-size: 16px; }
+      .news { padding-block: 25px; }
+      .section-head { margin-bottom: 14px; }
+      .recipe-grid, .gallery-grid { grid-template-columns: 1fr; gap: 11px; }
+      .recipe { min-height: 0; padding: 12px; }
+      .recipe:nth-child(2) { margin-top: 0; }
+      .join .section-head { text-align: left; }
+      .gallery-item:nth-child(2) { width: 96%; justify-self: end; margin-top: 7px; }
+      .gallery { padding-bottom: 36px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-nav { gap: 12px; }
+    }
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 26px); }
+      .brand { font-size: 16px; }
+      .site-nav a { font-size: 11px; }
+      .site-nav a + a::before { margin-inline: 6px; }
+      .fact, .fact:nth-child(2) { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .status-live.is-loading .status-dot { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="wrap">
+      <div class="head-row">
+        <a class="brand" href="#home">SECTOR 07 Survival SMP</a>
+        <button class="copy-button" type="button" data-copy="sector07.play.jumphosting.cloud">Copy address</button>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#join">Join</a><a href="#gallery">Gallery</a><a href="#news">News</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="Server address and information">
+      <h1>A shared survival world, built by the people in it.</h1>
+      <div class="host-row">
+        <code>sector07.play.jumphosting.cloud</code>
+        <button class="copy-button" type="button" data-copy="sector07.play.jumphosting.cloud">Copy</button>
+      </div>
+      <div class="server-status" aria-label="Live Minecraft server status">
+        <div class="status-head">
+          <div class="status-live is-loading" id="server-status-state" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span><span id="server-status-label">Checking status…</span>
+          </div>
+          <button class="status-refresh" id="server-status-refresh" type="button">Refresh</button>
+        </div>
+        <dl class="status-metrics">
+          <div class="status-metric"><dt>Players</dt><dd id="server-status-players">— / —</dd></div>
+          <div class="status-metric"><dt>Server version</dt><dd id="server-status-version">Checking…</dd></div>
+        </dl>
+      </div>
+      <dl class="facts" aria-label="Server information">
+        <div class="fact"><dt>Edition</dt><dd>Java + Bedrock</dd></div>
+        <div class="fact"><dt>Version</dt><dd>1.21.11 Purpur</dd></div>
+      </dl>
+    </section>
+
+    <section class="news" id="news" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <p>No posts yet.</p>
+    </section>
+
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="section-head"><span></span><h2 id="join-title">Join</h2></div>
+      <div class="recipe-grid">
+        <article class="recipe">
+          <span class="number">01</span>
+          <div><h3>Java Edition</h3><p>Open Multiplayer and add a server. Use the default port.<br><code>sector07.<wbr>play.<wbr>jumphosting.<wbr>cloud</code></p></div>
+        </article>
+        <article class="recipe">
+          <span class="number">02</span>
+          <div><h3>Bedrock Edition</h3><p>Go to Play → Servers → Add Server.<br>Address: <code>sector07.<wbr>play.<wbr>jumphosting.<wbr>cloud</code><br>Port: <code>2022</code></p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head"><h2 id="gallery-title">Gallery</h2></div>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="spawn-plains-java.webp" width="1600" height="720" alt="Minecraft Java view of a player beside a crafting table, furnace, and chest on a flowered grassy plain." loading="lazy" decoding="async">
+          <figcaption><span>Spawn plains, Java view.</span><code>1197, 63, -1600</code></figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="pink-roof-build-bedrock.webp" width="1600" height="720" alt="Minecraft Bedrock view of a player beside a pink-roof build with a bed, chest, furnace, and lanterns." loading="lazy" decoding="async">
+          <figcaption><span>Pink-roof build, Bedrock view.</span><code>1199, 63, -1600</code></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-host"><code>sector07.play.jumphosting.cloud</code><button class="copy-button footer-copy" type="button" data-copy="sector07.play.jumphosting.cloud">Copy</button></div>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="#home">Home</a><a href="#join">Join</a><a href="#gallery">Gallery</a><a href="#news">News</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    async function copyAddress(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(value); return true; } catch (_) {}
+      }
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+      field.remove();
+      return copied;
+    }
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      const original = button.textContent.trim();
+      let timer;
+      button.addEventListener("click", async () => {
+        const copied = await copyAddress(button.dataset.copy);
+        button.textContent = copied ? "Copied" : "Select address";
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => { button.textContent = original; }, 2000);
+      });
+    });
+
+    const statusEndpoint = "https://api.mcstatus.io/v2/status/java/sector07.play.jumphosting.cloud";
+    const statusBadge = document.getElementById("server-status-state");
+    const statusLabel = document.getElementById("server-status-label");
+    const statusPlayers = document.getElementById("server-status-players");
+    const statusVersion = document.getElementById("server-status-version");
+    const statusRefresh = document.getElementById("server-status-refresh");
+
+    async function refreshServerStatus() {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 12000);
+      statusRefresh.disabled = true;
+      statusRefresh.setAttribute("aria-busy", "true");
+      statusBadge.className = "status-live is-loading";
+      statusLabel.textContent = "Checking status…";
+      statusPlayers.textContent = "— / —";
+      statusVersion.textContent = "Checking…";
+      try {
+        const response = await fetch(statusEndpoint, { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error("Status request failed");
+        const data = await response.json();
+        if (typeof data.online !== "boolean") throw new Error("Invalid status response");
+        statusBadge.className = `status-live ${data.online ? "is-online" : "is-offline"}`;
+        statusLabel.textContent = data.online ? "LIVE ONLINE" : "OFFLINE";
+        const online = data.players && Number.isFinite(data.players.online) ? data.players.online : "—";
+        const maximum = data.players && Number.isFinite(data.players.max) ? data.players.max : "—";
+        statusPlayers.textContent = `${online} / ${maximum}`;
+        statusVersion.textContent = data.version?.name_clean || data.version?.name_raw || "—";
+      } catch (_) {
+        statusBadge.className = "status-live";
+        statusLabel.textContent = "Status unavailable";
+        statusPlayers.textContent = "— / —";
+        statusVersion.textContent = "—";
+      } finally {
+        window.clearTimeout(timeout);
+        statusRefresh.disabled = false;
+        statusRefresh.removeAttribute("aria-busy");
+      }
+    }
+
+    statusRefresh.addEventListener("click", refreshServerStatus);
+    refreshServerStatus();
+    window.setInterval(refreshServerStatus, 60000);
+  </script>
+</body>
+</html>
